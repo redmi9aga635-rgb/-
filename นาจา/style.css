@@ -1,0 +1,202 @@
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: 'Chakra Petch', 'Mitr', sans-serif;
+}
+
+body {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    min-height: 100vh;
+    /* พื้นหลังธีมเปลวไฟมืดแบบในรูปภาพ */
+    background: radial-gradient(circle at center, #2b0800 0%, #0a0200 100%);
+    overflow: hidden;
+    position: relative;
+}
+
+/* อนิเมชันจำลองออร่าไฟขยับด้านหลัง */
+body::before {
+    content: '';
+    position: absolute;
+    width: 150%;
+    height: 150%;
+    background: radial-gradient(circle, rgba(230, 92, 0, 0.15) 0%, transparent 60%);
+    animation: flamePulse 6s ease-in-out infinite alternate;
+    z-index: 0;
+}
+
+@keyframes flamePulse {
+    0% { transform: scale(1) translate(-5%, -5%); }
+    100% { transform: scale(1.1) translate(5%, 5%); }
+}
+
+/* สไตล์กล่องข้อความจีนโบราณ */
+.chinese-text {
+    font-family: 'Georgia', serif;
+    font-weight: bold;
+    display: block;
+    color: #ff3700;
+    text-shadow: 0 0 10px #ff7700, 0 0 20px #ff3700;
+    margin-bottom: 10px;
+}
+
+.login-container .chinese-text {
+    font-size: 2.5rem;
+}
+
+/* กล่อง Login และ Welcome สไตล์โมเดิร์นกึ่งจีนดาร์ก */
+.login-container, .welcome-container {
+    background: rgba(15, 5, 2, 0.75);
+    backdrop-filter: blur(10px);
+    padding: 40px;
+    border-radius: 12px;
+    /* เส้นขอบสีทองเรืองแสง */
+    border: 2px solid #ffcc00;
+    box-shadow: 0 0 25px rgba(255, 60, 0, 0.4), inset 0 0 15px rgba(255, 204, 0, 0.1);
+    width: 420px;
+    color: #fff;
+    text-align: center;
+    z-index: 10;
+    transition: all 0.5s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+.login-container {
+    animation: zoomIn 0.8s ease-out forwards;
+}
+
+@keyframes zoomIn {
+    from { opacity: 0; transform: scale(0.8); filter: blur(5px); }
+    to { opacity: 1; transform: scale(1); filter: blur(0); }
+}
+
+h2 {
+    font-size: 1.5rem;
+    color: #ffcc00;
+    letter-spacing: 2px;
+    margin-bottom: 35px;
+    text-shadow: 0 0 5px rgba(255, 204, 0, 0.5);
+}
+
+/* ฟอร์มกรอกข้อมูล */
+.input-group {
+    position: relative;
+    margin-bottom: 35px;
+}
+
+.input-group input {
+    width: 100%;
+    padding: 12px 5px;
+    font-size: 16px;
+    color: #fff;
+    background: transparent;
+    border: none;
+    border-bottom: 2px solid #552211;
+    outline: none;
+    transition: 0.3s;
+}
+
+.input-group label {
+    position: absolute;
+    top: 12px;
+    left: 5px;
+    font-size: 16px;
+    color: #aa8877;
+    pointer-events: none;
+    transition: 0.3s ease all;
+}
+
+/* เอฟเฟกต์ไฟโฟกัสที่ช่องกรอก */
+.input-group input:focus ~ label,
+.input-group input:valid ~ label {
+    top: -20px;
+    font-size: 13px;
+    color: #ff7700;
+    text-shadow: 0 0 5px #ff3700;
+}
+
+.input-group input:focus {
+    border-bottom: 2px solid #ff7700;
+    box-shadow: 0 1px 10px rgba(255, 119, 0, 0.3);
+}
+
+/* ปุ่มล็อกอินสไตล์อัคคี */
+.btn-login {
+    width: 100%;
+    padding: 14px;
+    background: linear-gradient(90deg, #ff3700, #ffaa00);
+    border: none;
+    outline: none;
+    border-radius: 6px;
+    cursor: pointer;
+    font-size: 16px;
+    font-weight: bold;
+    color: #000;
+    text-transform: uppercase;
+    transition: 0.3s;
+    box-shadow: 0 4px 15px rgba(255, 55, 0, 0.4);
+}
+
+.btn-login:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 0 25px #ff7700;
+    color: #fff;
+}
+
+/* หน้าแสดงข้อมูลผู้ใช้งาน */
+.welcome-container h1 {
+    font-size: 2rem;
+    margin-bottom: 20px;
+    color: #fff;
+}
+
+.info-box {
+    background: rgba(255, 255, 255, 0.05);
+    border-left: 4px solid #ffcc00;
+    padding: 20px;
+    border-radius: 4px;
+    text-align: left;
+    margin-bottom: 25px;
+}
+
+.info-box p {
+    font-size: 1.1rem;
+    margin-bottom: 10px;
+    color: #ddd;
+}
+
+.info-box p strong {
+    color: #ffaa00;
+    font-size: 1.25rem;
+}
+
+.btn-logout {
+    width: 100%;
+    padding: 12px;
+    background: transparent;
+    border: 2px solid #552211;
+    color: #aa8877;
+    border-radius: 6px;
+    cursor: pointer;
+    transition: 0.3s;
+}
+
+.btn-logout:hover {
+    border-color: #ff3700;
+    color: #fff;
+    background: rgba(255, 55, 0, 0.1);
+}
+
+/* ข้อความเตือนรหัสผิด */
+.error-msg {
+    color: #ff4433;
+    margin-top: 15px;
+    font-size: 14px;
+    display: none;
+    text-shadow: 0 0 5px rgba(255,0,0,0.5);
+}
+
+/* คลาสช่วยควบคุมการแสดงผล */
+.hidden { display: none !important; }
+.fade-out { opacity: 0; transform: scale(0.9); filter: blur(10px); }

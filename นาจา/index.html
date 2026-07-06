@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>NE ZHA - Login Page</title>
+    <link rel="stylesheet" href="style.css">
+    <link href="https://fonts.googleapis.com/css2?family=Chakra+Petch:wght@500;700&family=Mitr:wght@400;600&display=swap" rel="stylesheet">
+</head>
+<body>
+
+    <div class="fire-particles"></div>
+
+    <div class="login-container" id="loginCard">
+        <div class="nezha-logo">
+            <span class="chinese-text">哪吒</span>
+            <h2>NE ZHA LOGIN</h2>
+        </div>
+        <form id="loginForm">
+            <div class="input-group">
+                <input type="text" id="username" required>
+                <label>ชื่อผู้ใช้ (Username)</label>
+            </div>
+            <div class="input-group">
+                <input type="password" id="password" required>
+                <label>รหัสผ่าน (Password)</label>
+            </div>
+            <button type="submit" class="btn-login">ปลดปล่อยพลังไฟ (Login)</button>
+            <p class="error-msg" id="errorMsg">อาคมผิดพลาด! Username หรือ Password ไม่ถูกต้อง</p>
+        </form>
+    </div>
+
+    <div class="welcome-container hidden" id="welcomeCard">
+        <div class="fire-ring"></div>
+        <span class="chinese-text" style="font-size: 3rem; color: #ffcc00;">ยินดีต้อนรับ</span>
+        <h1>สวัสดีครับ</h1>
+        <div class="info-box">
+            <p class="name">ผมชื่อ <strong>นายจิรโชติ มูลอุดม</strong></p>
+            <p class="class">ชั้นมัธยมศึกษาปีที่ <strong>ม.6/6</strong></p>
+            <p class="number">เลขที่ <strong>1</strong></p>
+        </div>
+        <button class="btn-logout" onclick="logout()">กลับสู่หน้าหลัก</button>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
